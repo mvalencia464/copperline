@@ -328,7 +328,7 @@ footer a{padding:4px 0;display:inline-block}
   .mobile-cta{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;gap:10px;padding:10px 14px;
     padding-bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
     background:rgba(15,18,23,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
-  .mobile-cta a{flex:1;text-align:center;padding:14px;border-radius:10px;font-weight:800;min-height:50px}
+  .mobile-cta a{flex:1;text-align:center;padding:14px 6px;border-radius:10px;font-weight:800;min-height:50px;white-space:nowrap;font-size:15px;display:flex;align-items:center;justify-content:center}
   .mobile-cta .call{background:rgba(255,255,255,.1);color:#fff}
   .mobile-cta .est{background:linear-gradient(180deg,var(--cta2),var(--cta));color:#fff}
   footer{padding-bottom:130px}
