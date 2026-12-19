@@ -612,7 +612,16 @@ footer ul{gap:7px}
 .yt-lb-meta span{color:#aeb7c2;font-variant-numeric:tabular-nums;white-space:nowrap}
 .yt-demo-note{color:#8a939e;font-size:13.5px;margin:8px 0 0}
 @media(max-width:1080px){.yt-wrap{grid-template-columns:1fr;gap:26px}.yt-side h4{margin-top:6px}}
-@media(max-width:680px){.yt-meta{flex-wrap:wrap}.yt-sub{margin-left:62px}.yt-lb-meta{flex-direction:column;gap:4px}}
+@media(max-width:680px){
+  /* title full-width under thumbnail, then avatar+channel left / Subscribe right */
+  .yt-meta{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:12px;row-gap:12px;align-items:center}
+  .yt-title{display:contents}
+  .yt-title b{grid-column:1/-1;grid-row:1;font-size:18px}
+  .yt-ava{grid-column:1;grid-row:2;width:44px;height:44px}
+  .yt-title span{grid-column:2;grid-row:2;margin-top:0;line-height:1.4}
+  .yt-sub{grid-column:3;grid-row:2;margin-left:0;padding:10px 16px}
+  .yt-lb-meta{flex-direction:column;gap:4px}
+}
 
 /* Map containment fix: fixed height, canvas absolutely fills box (prevents flex/canvas growth loop) */
 .mapbox{height:500px;min-height:500px;max-height:500px;flex:none;overflow:hidden;contain:size layout}
