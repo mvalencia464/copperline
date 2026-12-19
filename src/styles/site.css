@@ -69,3 +69,6 @@ details.faq summary{font-weight:700;cursor:pointer}
 .sticky-cta a{flex:1;text-align:center;color:#fff;text-decoration:none;font-weight:800;padding:14px;border-radius:999px;border:2px solid #c97a3d}
 .sticky-cta a.primary{background:#c97a3d}
 body{padding-bottom:72px}}
+.method-fig{margin:24px 0 8px;background:#12161b;border-radius:18px;padding:14px}
+.method-fig img{width:100%;height:auto;display:block;border-radius:12px}
+.method-fig figcaption{color:#cfd4da;margin-top:12px;font-size:15px;text-align:center}
