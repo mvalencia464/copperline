@@ -695,8 +695,10 @@ if("MutationObserver" in window){
     if(mapBoxEl.querySelector('[role="alert"]')) mapUnavailable();
   }).observe(mapBoxEl,{childList:true,subtree:true});
 }
+/* keep page scroll: plain wheel scrolls the page, ctrl/cmd+wheel zooms the map */
+$("#spokaneMap").addEventListener("wheel",function(e){ if(!e.ctrlKey&&!e.metaKey) e.stopPropagation(); },{capture:true,passive:true});
 try{
-  if(window.MapHelpers) MapHelpers.mountPlaceListMap($("#spokaneMap"),{places:places,rows:projRows,baseStyle:"light"},mapUnavailable);
+  if(window.MapHelpers) MapHelpers.mountPlaceListMap($("#spokaneMap"),{places:places,rows:projRows,baseStyle:"light",center:{lat:47.6588,lng:-117.4260},zoom:10},mapUnavailable);
   else mapUnavailable();
 }catch(e){ mapUnavailable(); }
 $$("#mapChips .chip").forEach(function(chip){
