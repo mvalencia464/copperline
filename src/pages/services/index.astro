@@ -1,0 +1,8 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import data from '../../data/site.json';
+---
+<Layout title="Concrete Services in Spokane, WA | Copperline Concrete Co." description="All Copperline Concrete services in Spokane — stamped concrete, driveways, heated driveways, patios, flatwork and more.">
+<section><div class="wrap"><div class="eyebrow">What we pour</div><h1>Concrete Services</h1>
+<div class="grid">{data.services.map(s=><div class="card"><img src={s.img} alt={s.name} style="width:100%;height:180px;object-fit:cover;border-radius:10px"><h3 style="margin-top:14px">{s.name}</h3><p>{s.tag}</p><a href={`/services/${s.slug}/`}>See {s.name} →</a></div>)}</div>
+</div></section></Layout>

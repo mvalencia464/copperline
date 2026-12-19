@@ -1,0 +1,25 @@
+---
+import data from '../data/site.json';
+---
+<header class="site-header">
+  <div class="wrap hbar">
+    <a class="logo" href="/" aria-label="Copperline Concrete Co."><img src="https://media.stokeleads.com/demo/copperline/logo.svg" alt="Copperline Concrete Co. Spokane, WA" style="height:46px;width:auto;display:block"></a>
+    <nav class="mainnav">
+      <div class="dd"><button type="button">Services <span>▾</span></button>
+        <div class="menu">{data.services.map(s=><a href={`/services/${s.slug}/`}><b>{s.name}</b><small>{s.tag}</small></a>)}</div>
+      </div>
+      <div class="dd"><button type="button">Service Areas <span>▾</span></button>
+        <div class="menu">{data.areas.map(a=><a href={`/service-areas/${a.slug}/`}><b>{a.name}</b><small>Concrete contractor · Spokane, WA</small></a>)}</div>
+      </div>
+      <a href="/#reviews">Reviews</a><a href="/#crew">Meet the Crew</a><a href="/#process">Process</a>
+      <a class="cta" href="/#quote">Get Your Free Estimate</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Menu">☰</button>
+  </div>
+  <div class="mobile" id="mobileMenu">
+    <details><summary>Services</summary>{data.services.map(s=><a href={`/services/${s.slug}/`}>{s.name}</a>)}</details>
+    <details><summary>Service Areas</summary>{data.areas.map(a=><a href={`/service-areas/${a.slug}/`}>{a.name}</a>)}</details>
+    <a href="/#reviews">Reviews</a><a href="/#crew">Meet the Crew</a><a href="/#quote">Get Your Free Estimate</a>
+  </div>
+</header>
+<script>document.getElementById('burger')?.addEventListener('click',()=>document.getElementById('mobileMenu')?.classList.toggle('open'));</script>

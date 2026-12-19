@@ -1,0 +1,16 @@
+---
+import data from '../data/site.json';
+---
+<footer class="site-footer">
+  <div class="wrap fgrid">
+    <div>
+      <img src="https://media.stokeleads.com/demo/copperline/logo.svg" alt="Copperline Concrete Co. Spokane, WA" style="height:52px;width:auto">
+      <p>Concrete that makes the whole street slow down. Five-inch slabs, compacted 21AA base, written contract before we form.</p>
+      <p><a href="tel:+15095550147">☎ Call (509) 555-0147</a></p>
+    </div>
+    <div><h4>Services</h4>{data.services.map(s=><a href={`/services/${s.slug}/`}>{s.name}</a>)}</div>
+    <div><h4>Service Areas</h4>{data.areas.map(a=><a href={`/service-areas/${a.slug}/`}>Concrete in {a.name}</a>)}</div>
+    <div><h4>Company</h4><a href="/#gallery">Recent jobs</a><a href="/#before-after">Before &amp; after</a><a href="/#reviews">Reviews</a><a href="/#crew">Meet the crew</a><a href="/#process">Our process</a><a href="/#why">Why Copperline</a><a href="/#quote">Free estimate</a></div>
+  </div>
+  <div class="wrap fine">Copperline Concrete Co. is a fictitious Spokane company. Reviews, stats, jobs, crew, before/after images, and phone number are illustrative placeholders for design review only. Not for public use.</div>
+</footer>

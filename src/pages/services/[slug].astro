@@ -1,0 +1,47 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import data from '../../data/site.json';
+export function getStaticPaths(){ return data.services.map(s=>({params:{slug:s.slug},props:{s}})); }
+const { s } = Astro.props;
+const related = data.services.filter(x=>x.slug!==s.slug).slice(0,3);
+const faqs=[
+ [`How thick is a Copperline ${s.name.toLowerCase()} slab?`,"Five inches, every time — six on the approach where plows and trucks hit it. The thickness, base, and warranty go in the written contract before we form, so you can measure the forms yourself."],
+ ["What goes under the concrete?","We grade and compact a 21AA base first. Never dirt, never sand. In Spokane's freeze-thaw cycle, the base is what decides whether a slab heaves in year two or sits flat for decades."],
+ ["How long does it take?","Most residential pours run two to four days on site — tear-out and prep, forms and base, pour day, then saw-cut joints and sealer. We give you the schedule in writing before we start."],
+ ["What does it cost?","Pricing depends on size, access, tear-out, and finish. The honest range starts at the number on this page; your free on-site quote locks the exact figure before any deposit."],
+];
+---
+<Layout title={`${s.name} in Spokane, WA | Copperline Concrete Co.`} description={`${s.name} in Spokane — ${s.tag}. Five-inch slabs, compacted 21AA base, written contract, 20-year warranty.`}>
+<section class="hero"><img class="bg" src={s.img} alt={s.name}>
+<div class="inner"><div class="wrap">
+<div class="eyebrow">Copperline Concrete Co. · Spokane, WA</div>
+<h1>{s.name} in Spokane</h1>
+<p style="max-width:620px;font-size:19px">{s.tag}. Built on a compacted 21AA base, poured five inches thick, and backed in writing — because Spokane winters find every shortcut.</p>
+<p><a class="btn" href="/#quote">Get Your Free Estimate</a><a class="btn ghost" href="tel:+15095550147">Call (509) 555-0147</a></p>
+</div></div></section>
+
+<section><div class="wrap">
+<div class="eyebrow">The problem</div><h2>Sound familiar?</h2>
+<p style="max-width:760px;font-size:18px">Most homeowners call us about {s.pain}. The low bid usually caused it: a four-inch slab, poured over whatever was already there, no contract, no comeback. We price in the middle and build to the spec — then put the spec in writing so you never have to take our word for it.</p>
+<div class="spec"><div><b>5″</b>slab, every time</div><div><b>6″</b>on the approach</div><div><b>21AA</b>compacted base</div><div><b>20-yr</b>written warranty</div><div><b>{s.price}</b>starting point</div></div>
+</div></section>
+
+<section class="dark"><div class="wrap">
+<div class="eyebrow">How we pour it</div><h2>The Copperline way</h2>
+<div class="grid">
+<div class="card" style="color:#1c2026"><h3>1. Site look &amp; written spec</h3><p>We measure, check drainage and pitch, and hand you a contract with thickness, base, finish, and warranty spelled out before a dollar changes hands.</p></div>
+<div class="card" style="color:#1c2026"><h3>2. Tear-out, grade &amp; base</h3><p>Old concrete out, subgrade graded, 21AA base compacted in lifts. This is the step the cheap bid skips — and the one Spokane frost punishes.</p></div>
+<div class="card" style="color:#1c2026"><h3>3. Forms, pour &amp; finish</h3><p>Finishers with decades on the trowel, joints cut where cracks want to go, pitch checked so water runs off — not in.</p></div>
+<div class="card" style="color:#1c2026"><h3>4. Seal &amp; walkthrough</h3><p>Sealer, cleanup, and a final walkthrough where we point out things you'd never catch. Then the warranty clock starts.</p></div>
+</div></div></section>
+
+<section><div class="wrap">
+<div class="eyebrow">Questions</div><h2>{s.name} FAQs</h2>
+{faqs.map(([q,a])=><details class="faq"><summary>{q}</summary><p>{a}</p></details>)}
+<h2 style="margin-top:48px">Related services</h2>
+<div class="grid">{related.map(r=><div class="card"><h3>{r.name}</h3><p>{r.tag}</p><a href={`/services/${r.slug}/`}>See {r.name} →</a></div>)}</div>
+<h2 style="margin-top:48px">Where we pour {s.name.toLowerCase()}</h2>
+<p>{data.areas.map((a,i)=><span><a href={`/service-areas/${a.slug}/`}>{a.name}</a>{i!==data.areas.length-1?' · ':''}</span>)}</p>
+<p style="margin-top:36px"><a class="btn" href="/#quote">Lock In My Free On-Site Quote</a></p>
+</div></section>
+</Layout>

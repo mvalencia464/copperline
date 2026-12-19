@@ -1,0 +1,8 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import data from '../../data/site.json';
+---
+<Layout title="Service Areas | Copperline Concrete Co. Spokane, WA" description="Copperline Concrete service areas around Spokane — South Hill, North Spokane, Spokane Valley, Liberty Lake and more.">
+<section><div class="wrap"><div class="eyebrow">Where we pour</div><h1>Service Areas</h1>
+<div class="grid">{data.areas.map(a=><div class="card"><h3>{a.name}</h3><p>Concrete contractor · {a.character}</p><a href={`/service-areas/${a.slug}/`}>Concrete in {a.name} →</a></div>)}</div>
+</div></section></Layout>

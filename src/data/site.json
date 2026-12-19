@@ -1,0 +1,166 @@
+{
+ "services": [
+  {
+   "slug": "stamped-concrete",
+   "name": "Stamped Concrete",
+   "tag": "Patterns & colors that look like stone",
+   "img": "https://media.stokeleads.com/demo/copperline/41aea6311e1f2f0d.webp",
+   "price": "From $18 / sq ft",
+   "pain": "a driveway that cracks every winter and a patio that looks like a parking pad"
+  },
+  {
+   "slug": "driveways",
+   "name": "Concrete Driveways",
+   "tag": "5\u2033 slab, compacted base, 20-yr warranty",
+   "img": "https://media.stokeleads.com/demo/copperline/38fc34fa7c7042eb.webp",
+   "price": "From $14 / sq ft",
+   "pain": "a thin slab poured over dirt that heaves, cracks, and puddles by the second Spokane winter"
+  },
+  {
+   "slug": "heated-driveways",
+   "name": "Heated Driveways",
+   "tag": "Snow-melt systems, no more shoveling",
+   "img": "https://media.stokeleads.com/demo/copperline/e0cc9bbd1abdeca7.webp",
+   "price": "From $34 / sq ft",
+   "pain": "shoveling a steep South Hill driveway at 6 a.m. while the plow berm refreezes at the street"
+  },
+  {
+   "slug": "patios",
+   "name": "Patios & Outdoor Living",
+   "tag": "Stamped patios, fire pits & seat walls",
+   "img": "https://media.stokeleads.com/demo/copperline/2ed8f37342d74330.webp",
+   "price": "From $17 / sq ft",
+   "pain": "a backyard nobody uses because the slab is cracked, stained, and pitched toward the house"
+  },
+  {
+   "slug": "approaches",
+   "name": "Driveway Approaches",
+   "tag": "6\u2033 aprons built for plows & trucks",
+   "img": "https://media.stokeleads.com/demo/copperline/a8b77cad3b6501df.webp",
+   "price": "From $16 / sq ft",
+   "pain": "an approach apron chewed up by plows and delivery trucks, crumbling at the curb"
+  },
+  {
+   "slug": "flatwork",
+   "name": "Flatwork & Garage Slabs",
+   "tag": "Machine-troweled, vapor barrier included",
+   "img": "https://media.stokeleads.com/demo/copperline/582a898ad7c9bfc9.webp",
+   "price": "From $13 / sq ft",
+   "pain": "a garage slab that sweats, dusts, and cracks under the truck you park on it every night"
+  },
+  {
+   "slug": "walkways-steps",
+   "name": "Walkways & Steps",
+   "tag": "Exposed aggregate, pitched to drain",
+   "img": "https://media.stokeleads.com/demo/copperline/c0dbf700db68bc50.webp",
+   "price": "From $15 / sq ft",
+   "pain": "a front walk that trips guests and sends meltwater straight at your foundation"
+  },
+  {
+   "slug": "pool-decks",
+   "name": "Pool Decks",
+   "tag": "Cool-touch, slip-resistant flagstone stamp",
+   "img": "https://media.stokeleads.com/demo/copperline/1f2979d052941309.webp",
+   "price": "From $21 / sq ft",
+   "pain": "a pool deck too hot for bare feet and too slick for wet ones"
+  },
+  {
+   "slug": "retaining-walls",
+   "name": "Retaining Walls",
+   "tag": "Engineered drainage, not just stacked block",
+   "img": "https://media.stokeleads.com/demo/copperline/c0dbf700db68bc50.webp",
+   "price": "From $95 / linear ft",
+   "pain": "a leaning wall with no drainage behind it, pushing a little further every spring runoff"
+  },
+  {
+   "slug": "repair-resurfacing",
+   "name": "Repair & Resurfacing",
+   "tag": "Overlays & fixes that actually last",
+   "img": "https://media.stokeleads.com/demo/copperline/ca5795b0c2761fd8.webp",
+   "price": "From $8 / sq ft",
+   "pain": "cracks patched with a tube of caulk every fall, back bigger every spring"
+  },
+  {
+   "slug": "commercial",
+   "name": "Commercial Concrete",
+   "tag": "Flatwork & approaches for businesses",
+   "img": "https://media.stokeleads.com/demo/copperline/582a898ad7c9bfc9.webp",
+   "price": "Custom quote",
+   "pain": "a parking lot or loading apron that makes customers wonder if you're still open"
+  }
+ ],
+ "areas": [
+  {
+   "slug": "south-hill",
+   "name": "South Hill",
+   "character": "steep lots, mature pines, and basalt close to the surface",
+   "focus": "heated driveways and stamped patios on sloped lots"
+  },
+  {
+   "slug": "north-spokane",
+   "name": "North Spokane",
+   "character": "wide lots, older ranch homes, and long driveways off Division",
+   "focus": "driveway replacements and walkway rebuilds"
+  },
+  {
+   "slug": "spokane-valley",
+   "name": "Spokane Valley",
+   "character": "flat valley floor, sandy soils, and big three-car garages",
+   "focus": "wide broom-finish driveways and shop slabs"
+  },
+  {
+   "slug": "liberty-lake",
+   "name": "Liberty Lake",
+   "character": "newer subdivisions, HOA standards, and lake-country entertaining",
+   "focus": "stamped patios and pool decks that pass the HOA and the neighbors"
+  },
+  {
+   "slug": "mead",
+   "name": "Mead",
+   "character": "acreage, shops, and long approaches off Highway 2",
+   "focus": "shop slabs, approaches, and heated entries"
+  },
+  {
+   "slug": "cheney",
+   "name": "Cheney",
+   "character": "college-town rentals, wheat-country wind, and hard freeze-thaw cycles",
+   "focus": "durable flatwork and rental-property driveways"
+  },
+  {
+   "slug": "airway-heights",
+   "name": "Airway Heights",
+   "character": "growing subdivisions near Fairchild and big-sky lots",
+   "focus": "new-construction flatwork and patio builds"
+  },
+  {
+   "slug": "nine-mile-falls",
+   "name": "Nine Mile Falls",
+   "character": "river lots, pine shade, and moss that loves a north-facing slab",
+   "focus": "pitched walkways and slip-resistant finishes"
+  },
+  {
+   "slug": "colbert",
+   "name": "Colbert",
+   "character": "wooded acreage and long gravel-to-concrete transitions",
+   "focus": "long driveways and approaches built for trucks and trailers"
+  },
+  {
+   "slug": "veradale",
+   "name": "Veradale",
+   "character": "established Valley neighborhoods with 1970s slabs reaching end of life",
+   "focus": "tear-out and replacement driveways"
+  },
+  {
+   "slug": "otis-orchards",
+   "name": "Otis Orchards",
+   "character": "orchard soil, irrigation, and room to build",
+   "focus": "patios, sport courts, and shop flatwork"
+  },
+  {
+   "slug": "deer-park",
+   "name": "Deer Park",
+   "character": "north-county cold snaps and snow that stays",
+   "focus": "heated entries, approaches, and frost-proof bases"
+  }
+ ]
+}

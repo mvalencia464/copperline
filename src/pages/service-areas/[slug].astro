@@ -1,0 +1,31 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import data from '../../data/site.json';
+export function getStaticPaths(){ return data.areas.map(a=>({params:{slug:a.slug},props:{a}})); }
+const { a } = Astro.props;
+const nearby = data.areas.filter(x=>x.slug!==a.slug).slice(0,4);
+---
+<Layout title={`Concrete Contractor in ${a.name}, WA | Copperline Concrete Co.`} description={`Concrete contractor serving ${a.name} — driveways, stamped patios, heated driveways and flatwork. Five-inch slabs, compacted base, written warranty.`}>
+<section class="hero"><img class="bg" src="https://media.stokeleads.com/demo/copperline/41aea6311e1f2f0d.webp" alt={`Stamped concrete driveway in ${a.name}`}>
+<div class="inner"><div class="wrap">
+<div class="eyebrow">Service area · Spokane, WA</div>
+<h1>Concrete Contractor in {a.name}</h1>
+<p style="max-width:620px;font-size:19px">Driveways, patios, and flatwork built for {a.character} — five inches thick, on a compacted 21AA base, with the spec in writing before we form.</p>
+<p><a class="btn" href="/#quote">Get Your Free Estimate</a><a class="btn ghost" href="tel:+15095550147">Call (509) 555-0147</a></p>
+</div></div></section>
+
+<section><div class="wrap">
+<div class="eyebrow">Pouring in {a.name}</div><h2>Built for this side of Spokane</h2>
+<p style="max-width:780px;font-size:18px">{a.name} means {a.character}. That shapes how we build here: extra attention to base compaction where soils move, pitch and drainage where meltwater runs, and finishes that hold up to de-icer, plows, and a freeze-thaw cycle that chews up four-inch slabs. Lately most of our {a.name} work is {a.focus} — but the spec never changes: five-inch slab, six on the approach, compacted 21AA, written contract, 20-year warranty.</p>
+<div class="spec"><div><b>5″</b>slab, every time</div><div><b>6″</b>on the approach</div><div><b>21AA</b>compacted base</div><div><b>20-yr</b>written warranty</div></div>
+<h2 style="margin-top:40px">Services in {a.name}</h2>
+<div class="grid">{data.services.map(s=><div class="card"><h3>{s.name}</h3><p>{s.tag}</p><a href={`/services/${s.slug}/`}>{s.name} in {a.name} →</a></div>)}</div>
+<h2 style="margin-top:48px">{a.name} FAQs</h2>
+<details class="faq"><summary>Do you charge extra to come to {a.name}?</summary><p>No trip fees inside our Spokane service area. Your quote is the quote — tear-out, base, pour, joints, and sealer itemized in writing.</p></details>
+<details class="faq"><summary>How do you handle Spokane freeze-thaw?</summary><p>Air-entrained mix, compacted 21AA base, proper pitch, and control joints cut on time. Water that can't sit in or under the slab can't heave it.</p></details>
+<details class="faq"><summary>How far out are you scheduling?</summary><p>Spring and fall fill first. The free on-site quote locks your spot and your price; the contract states the pour window before any deposit.</p></details>
+<h2 style="margin-top:48px">Nearby areas</h2>
+<p>{nearby.map((n,i)=><span><a href={`/service-areas/${n.slug}/`}>Concrete in {n.name}</a>{i!==nearby.length-1?' · ':''}</span>)}</p>
+<p style="margin-top:36px"><a class="btn" href="/#quote">Lock In My Free On-Site Quote</a></p>
+</div></section>
+</Layout>
