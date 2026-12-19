@@ -1,6 +1,10 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import data from '../../data/site.json';
+import galleries from '../../data/galleries.json';
+import Gallery from '../../components/Gallery.astro';
+import Infographics from '../../components/Infographics.astro';
+import LeadForm from '../../components/LeadForm.astro';
 export function getStaticPaths(){ return data.services.map(s=>({params:{slug:s.slug},props:{s}})); }
 const { s } = Astro.props;
 const related = data.services.filter(x=>x.slug!==s.slug).slice(0,3);
@@ -17,7 +21,7 @@ const faqs=[
 <div class="eyebrow">Copperline Concrete Co. · Spokane, WA</div>
 <h1>{s.name} in Spokane</h1>
 <p style="max-width:620px;font-size:19px">{s.tag}. Built on a compacted 21AA base, poured five inches thick, and backed in writing — because Spokane winters find every shortcut.</p>
-<p><a class="btn" href="/#quote">Get Your Free Estimate</a><a class="btn ghost" href="tel:+15095550147">Call (509) 555-0147</a></p>
+<p><a class="btn" href="#quote">Get Your Free Estimate</a><a class="btn ghost" href="tel:+15095550147">Call (509) 555-0147</a></p>
 </div></div></section>
 
 <section><div class="wrap">
@@ -26,6 +30,8 @@ const faqs=[
 <div class="spec"><div><b>5″</b>slab, every time</div><div><b>6″</b>on the approach</div><div><b>21AA</b>compacted base</div><div><b>20-yr</b>written warranty</div><div><b>{s.price}</b>starting point</div></div>
 </div></section>
 
+<Gallery items={galleries.services[s.slug]} heading={`${s.name} gallery`} eyebrow="Finished work" />
+<Infographics serviceName={s.name} />
 <section class="dark"><div class="wrap">
 <div class="eyebrow">How we pour it</div><h2>The Copperline way</h2>
 <div class="grid">
@@ -42,6 +48,6 @@ const faqs=[
 <div class="grid">{related.map(r=><div class="card"><h3>{r.name}</h3><p>{r.tag}</p><a href={`/services/${r.slug}/`}>See {r.name} →</a></div>)}</div>
 <h2 style="margin-top:48px">Where we pour {s.name.toLowerCase()}</h2>
 <p>{data.areas.map((a,i)=><span><a href={`/service-areas/${a.slug}/`}>{a.name}</a>{i!==data.areas.length-1?' · ':''}</span>)}</p>
-<p style="margin-top:36px"><a class="btn" href="/#quote">Lock In My Free On-Site Quote</a></p>
 </div></section>
+<LeadForm service={s.name} heading={`Get your free ${s.name.toLowerCase()} estimate`} />
 </Layout>

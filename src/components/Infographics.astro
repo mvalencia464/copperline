@@ -1,0 +1,43 @@
+---
+const { serviceName = 'concrete' } = Astro.props;
+---
+<section class="dark">
+  <div class="wrap">
+    <div class="eyebrow">The spec, in writing</div>
+    <h2>What's under your {serviceName.toLowerCase()}</h2>
+    <div class="info-grid">
+      <figure class="slab-fig" aria-label="Slab cross-section: five inch concrete slab, six inches on the approach, compacted 21AA base, graded subgrade">
+        <svg viewBox="0 0 560 300" role="img">
+          <rect x="20" y="40" width="520" height="62" rx="6" fill="#c97a3d"/>
+          <rect x="20" y="102" width="520" height="52" rx="6" fill="#8a6a4a"/>
+          <rect x="20" y="154" width="520" height="44" rx="6" fill="#4a4038"/>
+          <rect x="20" y="198" width="520" height="60" rx="6" fill="#2a2f36"/>
+          <text x="40" y="78" fill="#fff" font-size="21" font-weight="800">5″ CONCRETE SLAB — 6″ ON THE APPROACH</text>
+          <text x="40" y="136" fill="#fff" font-size="19" font-weight="700">COMPACTED 21AA BASE, IN LIFTS</text>
+          <text x="40" y="182" fill="#e8dcc8" font-size="17">GRADED SUBGRADE — NEVER DIRT, NEVER SAND</text>
+          <text x="40" y="234" fill="#9aa3ad" font-size="16">SPOKANE FROST LINE — WATER THAT CAN'T SIT UNDER THE SLAB CAN'T HEAVE IT</text>
+          <line x1="20" y1="30" x2="540" y2="30" stroke="#e8a15c" stroke-width="3"/>
+        </svg>
+        <figcaption>Every layer in the written contract. Measure the forms before pour day.</figcaption>
+      </figure>
+      <div>
+        <table class="compare">
+          <thead><tr><th></th><th class="copper">Copperline</th><th>Typical low bid</th></tr></thead>
+          <tbody>
+            <tr><td>Slab</td><td>5″ · 6″ approach</td><td>4″, maybe</td></tr>
+            <tr><td>Base</td><td>Compacted 21AA</td><td>Whatever was there</td></tr>
+            <tr><td>Contract</td><td>Spec in writing</td><td>Handshake</td></tr>
+            <tr><td>Crew</td><td>Our finishers</td><td>Whoever shows up</td></tr>
+            <tr><td>Warranty</td><td>20 years, written</td><td>Good luck</td></tr>
+          </tbody>
+        </table>
+        <ol class="timeline">
+          <li><b>Site look</b><span>Measure, drainage, written spec</span></li>
+          <li><b>Tear-out &amp; base</b><span>Grade, compact 21AA in lifts</span></li>
+          <li><b>Forms &amp; pour</b><span>Finish, joints, pitch checked</span></li>
+          <li><b>Seal &amp; walkthrough</b><span>Cleanup, warranty clock starts</span></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>

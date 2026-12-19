@@ -1,0 +1,51 @@
+---
+import data from '../data/site.json';
+const { service = '', area = '', heading = 'Get your free on-site estimate' } = Astro.props;
+---
+<section class="lead-wrap" id="quote">
+  <div class="wrap lead-grid">
+    <div>
+      <div class="eyebrow">Free estimate · No pressure</div>
+      <h2>{heading}</h2>
+      <p style="font-size:18px;max-width:520px">Tell us about the project{area ? ` in ${area}` : ''}. Dan or Maya will call you back within one business day, walk the site with you, and put thickness, base, finish, and warranty in writing before any deposit.</p>
+      <ul class="lead-points">
+        <li>Written spec before we form — measure it yourself</li>
+        <li>5″ slab · 6″ approach · compacted 21AA base</li>
+        <li>20-year written warranty</li>
+      </ul>
+      <p>Prefer to talk? <a href="tel:+15095550147"><b>Call (509) 555-0147</b></a></p>
+    </div>
+    <form class="lead-form" data-lead-form novalidate>
+      <label>Your name<input name="name" required autocomplete="name" placeholder="Jane Homeowner"></label>
+      <label>Phone<input name="phone" required type="tel" autocomplete="tel" placeholder="(509) 555-0100"></label>
+      <label>Email<input name="email" type="email" autocomplete="email" placeholder="you@email.com"></label>
+      <label>What are we pouring?
+        <select name="service">
+          {data.services.map(s => <option value={s.name} selected={s.name === service}>{s.name}</option>)}
+          <option value="Not sure yet" selected={!service}>Not sure yet</option>
+        </select>
+      </label>
+      <label>Project details<textarea name="details" rows="3" placeholder="Rough size, tear-out, finish you like, timing…"></textarea></label>
+      <button type="submit" class="btn lead-submit">Request My Free Estimate</button>
+      <p class="lead-fine">Demo form — nothing is sent. On a live site this lands in the CRM with an instant text alert.</p>
+      <div class="lead-success" hidden>
+        <h3>Thanks — you're on the board.</h3>
+        <p>Dan will call you back within one business day to set up the site look. Keep your phone handy.</p>
+      </div>
+    </form>
+  </div>
+</section>
+<div class="sticky-cta">
+  <a href="tel:+15095550147">Call (509) 555-0147</a>
+  <a class="primary" href="#quote">Free Estimate</a>
+</div>
+<script>
+  document.querySelectorAll('[data-lead-form]').forEach(function(f){
+    f.addEventListener('submit', function(e){
+      e.preventDefault();
+      if(!f.checkValidity()){ f.reportValidity(); return; }
+      f.querySelectorAll('label,button,.lead-fine').forEach(function(el){ el.style.display='none'; });
+      f.querySelector('.lead-success').hidden = false;
+    });
+  });
+</script>

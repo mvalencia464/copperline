@@ -1,0 +1,17 @@
+---
+const { items = [], heading = 'Recent work', eyebrow = 'Gallery' } = Astro.props;
+---
+<section>
+  <div class="wrap">
+    <div class="eyebrow">{eyebrow}</div>
+    <h2>{heading}</h2>
+    <div class="gallery">
+      {items.map(([src, cap]) => (
+        <figure>
+          <img src={src} alt={cap} loading="lazy">
+          <figcaption>{cap} <span class="illus">Illustration</span></figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
